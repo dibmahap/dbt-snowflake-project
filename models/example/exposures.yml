@@ -1,0 +1,35 @@
+version: 2
+
+exposures:
+  - name: employee_dashboard
+    type: dashboard
+    maturity: high
+    url: https://mybi.tool/employee_dashboard
+    description: >
+      Executive dashboard showing employee
+      headcount, salary distribution and
+      department breakdown.
+
+    depends_on:
+      - ref('my_employees_model')
+      - ref('my_engineering_employees')
+      - ref('employees_with_budget')
+
+    owner:
+      name: HR Analytics Team
+      email: hr-analytics@company.com
+
+  - name: finance_report
+    type: analysis
+    maturity: medium
+    description: >
+      Monthly finance report showing
+      salary costs vs department budgets.
+
+    depends_on:
+      - ref('employees_with_budget')
+      - ref('my_incremental_model')
+
+    owner:
+      name: Finance Team
+      email: finance@company.com

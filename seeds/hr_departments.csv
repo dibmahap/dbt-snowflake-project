@@ -1,0 +1,5 @@
+department_id,department_name,department_head,budget,location,created_at
+1,Engineering,Charlie Brown,500000,New York,2017-01-01
+2,Marketing,Diana Prince,300000,London,2017-01-01
+3,HR,Eve Taylor,200000,Toronto,2017-01-01
+4,Finance,Grace Wilson,400000,Sydney,2017-01-01

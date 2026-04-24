@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: dim_employees
+    config:
+      tags: ['marts', 'core', 'daily']
+      contract:
+        enforced: true
+      meta:
+        owner: "data-engineering@company.com"
+        team: "Data Engineering"
+        freshness_sla: "daily"
+        pii_data: true
+        downstream_consumers:
+          - "HR Dashboard"
+          - "Finance Report"
+    columns:
+      - name: employee_key
+        data_type: varchar
+        config:
+          meta:
+            pii: false
+            description: "Surrogate key"
+        tests:
+          - unique
+          - not_null
+      - name: employee_name
+        data_type: varchar
+        config:
+          meta:
+            pii: true
+            description: "Full name of employee"
+        tests:
+          - not_null
+      - name: employee_id
+        data_type: number(38,0)
+        tests:
+          - not_null
+      - name: department_name
+        data_type: varchar
+        tests:
+          - not_null
+      - name: salary_amount
+        data_type: number(38,2)
+        config:
+          meta:
+            pii: true
+        tests:
+          - not_null
+          - is_positive
+      - name: department_budget
+        data_type: number(38,2)
+      - name: salary_pct_of_budget
+        data_type: number(38,2)
+      - name: updated_at
+        data_type: timestamp_ltz
+      - name: dbt_loaded_at
+        data_type: timestamp_ltz

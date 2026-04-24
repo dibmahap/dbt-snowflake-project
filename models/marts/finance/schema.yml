@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: fct_salary_costs
+    config:
+      tags: ['marts', 'finance', 'weekly']
+      contract:
+        enforced: true
+    columns:
+      - name: department_name
+        data_type: varchar
+        tests:
+          - unique
+          - not_null
+      - name: headcount
+        data_type: number(10,0)
+        tests:
+          - not_null
+      - name: total_salary_cost
+        data_type: number(38,2)
+      - name: avg_salary
+        data_type: number(38,2)
+      - name: min_salary
+        data_type: number(38,2)
+      - name: max_salary
+        data_type: number(38,2)
+      - name: department_budget
+        data_type: number(38,2)
+      - name: budget_utilization_pct
+        data_type: number(38,2)

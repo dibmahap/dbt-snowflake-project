@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    database: DBT_DB
+    schema: DBT_SCHEMA
+    tables:
+      - name: my_employees_model
+        config:
+          loaded_at_field: updated_at
+          freshness:
+            warn_after: {count: 12, period: hour}
+            error_after: {count: 24, period: hour}

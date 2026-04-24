@@ -1,0 +1,16 @@
+employee_id,first_name,last_name,email,department_id,job_title,hire_date,termination_date,salary,manager_id,location
+1,John,Smith,john.smith@company.com,1,Software Engineer,2021-01-15,9999-12-31,85000,5,New York
+2,Jane,Doe,jane.doe@company.com,1,Senior Engineer,2020-03-20,9999-12-31,110000,5,New York
+3,Bob,Johnson,bob.j@company.com,2,Marketing Manager,2019-06-01,9999-12-31,90000,6,London
+4,Alice,Williams,alice.w@company.com,3,HR Specialist,2022-02-10,9999-12-31,65000,7,Toronto
+5,Charlie,Brown,charlie.b@company.com,1,Engineering Manager,2018-05-15,9999-12-31,130000,,New York
+6,Diana,Prince,diana.p@company.com,2,VP Marketing,2017-08-01,9999-12-31,150000,,London
+7,Eve,Taylor,eve.t@company.com,3,HR Manager,2019-11-20,9999-12-31,95000,,Toronto
+8,Frank,Miller,frank.m@company.com,4,Financial Analyst,2021-07-10,9999-12-31,75000,9,Sydney
+9,Grace,Wilson,grace.w@company.com,4,Finance Manager,2018-03-15,9999-12-31,120000,,Sydney
+10,Henry,Moore,henry.m@company.com,1,Software Engineer,2022-09-01,9999-12-31,80000,5,New York
+11,Iris,Clark,iris.c@company.com,2,Marketing Analyst,2021-04-15,9999-12-31,70000,3,London
+12,Jack,Davis,jack.d@company.com,3,HR Coordinator,2023-01-10,9999-12-31,55000,7,Toronto
+13,Kate,Brown,kate.b@company.com,1,Junior Engineer,2023-03-15,9999-12-31,72000,5,New York
+14,Liam,Wilson,liam.w@company.com,4,Senior Analyst,2020-08-20,9999-12-31,88000,9,Sydney
+15,Mia,Taylor,mia.t@company.com,2,Content Manager,2021-12-01,9999-12-31,78000,3,London

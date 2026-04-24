@@ -1,0 +1,99 @@
+name: 'my_dbt_project'
+version: '1.0.0'
+
+profile: 'my_dbt_project'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  my_dbt_project:
+    +meta:
+      team: "Data Engineering"
+      owner: "data-engineering@company.com"
+
+    example:
+      +materialized: view
+      +meta:
+        layer: "example"
+
+    staging:
+      +materialized: view
+      +tags: ['staging', 'daily']
+      +meta:
+        layer: "staging"
+        freshness_sla: "daily"
+      stg_hr_employees:
+        +tags: ['hr', 'staging', 'daily']
+      stg_hr_departments:
+        +tags: ['hr', 'staging', 'daily']
+      stg_hr_payroll:
+        +tags: ['hr', 'staging', 'daily']
+
+    intermediate:
+      +materialized: view
+      +tags: ['intermediate', 'daily']
+      +meta:
+        layer: "intermediate"
+        freshness_sla: "daily"
+      int_hr_employees_enriched:
+        +tags: ['hr', 'intermediate', 'daily']
+      int_headcount_by_dept:
+        +tags: ['hr', 'intermediate', 'daily']
+
+    marts:
+      +meta:
+        layer: "marts"
+      core:
+        +materialized: table
+        +tags: ['marts', 'core', 'daily']
+        +meta:
+          freshness_sla: "daily"
+          critical: true
+        dim_hr_employees:
+          +tags: ['hr', 'marts', 'daily']
+      finance:
+        +materialized: table
+        +tags: ['marts', 'finance', 'weekly']
+        +meta:
+          freshness_sla: "weekly"
+          critical: false
+        fct_payroll:
+          +tags: ['hr', 'marts', 'weekly']
+        fct_headcount:
+          +tags: ['hr', 'marts', 'weekly']
+
+seeds:
+  my_dbt_project:
+    +tags: ['seed']
+    +meta:
+      layer: "seed"
+      owner: "data-engineering@company.com"
+    hr_employees:
+      +column_types:
+        hire_date: date
+        termination_date: date
+      +tags: ['hr', 'seed']
+    hr_departments:
+      +tags: ['hr', 'seed']
+    hr_payroll:
+      +tags: ['hr', 'seed']
+
+snapshots:
+  my_dbt_project:
+    +tags: ['snapshot']
+    +meta:
+      layer: "snapshot"
+
+vars:
+  min_salary: 50000
+  target_department: 'Engineering'
+  start_date: '2024-01-01'

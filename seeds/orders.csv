@@ -1,0 +1,16 @@
+order_id,customer_id,order_date,status,shipping_country,total_amount
+1,1,2024-01-20,completed,USA,1229.99
+2,2,2024-01-25,completed,UK,59.99
+3,3,2024-02-05,completed,USA,350.00
+4,4,2024-02-12,completed,Canada,649.99
+5,5,2024-02-20,completed,USA,89.99
+6,1,2024-02-25,completed,USA,429.99
+7,6,2024-03-05,completed,UK,149.99
+8,7,2024-03-12,completed,Australia,1200.00
+9,3,2024-03-20,refunded,USA,49.99
+10,8,2024-03-25,completed,Canada,599.99
+11,9,2024-04-02,completed,USA,479.98
+12,2,2024-04-08,completed,UK,89.99
+13,10,2024-04-12,completed,Australia,349.99
+14,5,2024-04-18,pending,USA,159.99
+15,1,2024-04-20,completed,USA,799.99

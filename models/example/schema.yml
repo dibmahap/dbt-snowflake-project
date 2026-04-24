@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: my_first_dbt_model
+    config:
+      tags: ['core', 'daily']
+    description: "A starter dbt model"
+    columns:
+      - name: id
+        description: "The primary key for this table"
+        tests:
+          - unique
+          - not_null
+
+  - name: my_second_dbt_model
+    config:
+      tags: ['core', 'daily']
+    description: "A starter dbt model"
+    columns:
+      - name: id
+        description: "The primary key for this table"
+        tests:
+          - unique
+          - not_null
+
+  - name: my_employees_model
+    config:
+      tags: ['employees', 'daily', 'core']
+    columns:
+      - name: id
+        tests:
+          - unique
+          - not_null
+      - name: name
+        tests:
+          - not_null
+      - name: department
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              config:
+                severity: error
+              arguments:
+                value_set: ['Engineering', 'Marketing', 'HR', 'Finance', 'Sales']
+      - name: salary
+        tests:
+          - not_null
+          - is_positive
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 50000
+                max_value: 200000
+      - name: updated_at
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_of_type:
+              arguments:
+                column_type: timestamp_ltz
+
+  - name: my_engineering_employees
+    config:
+      tags: ['employees', 'daily']
+
+  - name: my_incremental_model
+    config:
+      tags: ['incremental', 'daily']
+
+  - name: my_employees_enhanced
+    config:
+      tags: ['employees', 'weekly']
+
+  - name: employees_with_budget
+    config:
+      tags: ['finance', 'weekly']
+      
+  - name: stg_employees
+    columns:
+      - name: salary_amount
+        tests:
+          - not_null
+          - is_positive

@@ -1,0 +1,11 @@
+product_id,product_name,category,unit_price,cost_price,supplier
+1,Laptop Pro 15,Electronics,1200.00,800.00,TechSupply Co
+2,Wireless Mouse,Electronics,29.99,12.00,TechSupply Co
+3,Office Chair,Furniture,350.00,180.00,ComfortFurniture
+4,Standing Desk,Furniture,600.00,320.00,ComfortFurniture
+5,Python Book,Books,49.99,15.00,BookWorld
+6,Data Science Book,Books,59.99,18.00,BookWorld
+7,Coffee Maker,Appliances,89.99,40.00,HomeGoods Inc
+8,Mechanical Keyboard,Electronics,149.99,65.00,TechSupply Co
+9,Monitor 27inch,Electronics,399.99,220.00,TechSupply Co
+10,Ergonomic Mouse,Electronics,79.99,35.00,TechSupply Co
